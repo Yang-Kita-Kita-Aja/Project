@@ -11,10 +11,8 @@
         </div>
     </div>
 
-
     <div class="row justify-content-center mb-5">
         <div class="col-lg-5">
-
             <?php if ($this->session->flashdata('message')) : ?>
                 <?= $this->session->flashdata('message') ?>
             <?php endif ?>
