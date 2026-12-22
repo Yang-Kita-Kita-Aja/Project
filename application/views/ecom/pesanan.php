@@ -48,10 +48,10 @@
                                             <strong><?= htmlspecialchars($item['nama_produk']) ?></strong>
                                         </div>
                                     </td>
-                                    <td>Rp <?= number_format($item['harga'] ?? 0, 0, ',', '.')  ?></td>
+                                    <td>Rp <?= number_format(isset($item['harga']) ? $item['harga'] : 0, 0, ',', '.') ?></td>
                                     <td><?= $item['jumlah'] ?></td>
                                     <td class="pe-3">
-                                        Rp <?= number_format(($item['harga'] ?? 0) * $item['jumlah'], 0, ',', '.') ?>
+                                        Rp <?= number_format((isset($item['harga']) ? $item['harga'] : 0) * $item['jumlah'], 0, ',', '.') ?>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
@@ -60,17 +60,36 @@
                 </div>
             </div>
 
-            <!-- Footer Card: Total per Pesanan dan Status Pembayaran -->
-            <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+            <!-- Footer Card: Status Pengiriman dan Status Pembayaran -->
+            <div class="card-footer bg-white d-flex justify-content-between align-items-center flex-wrap gap-2">
                 <div>
-                    <small class="text-muted d-block">Total Pesanan</small>
-                    <span class="h5 text-primary fw-bold mb-0">
-                        Rp <?= number_format($order['total_pesanan'], 0, ',', '.') ?>
-                    </span>
+                    <?php if (isset($order['status_pembayaran']) && $order['status_pembayaran'] === 'Bayar'): ?>
+                        <?php if (!empty($order['pengiriman'])): ?>
+                            <small class="text-muted">Pengiriman:</small><br>
+                            <span class="badge bg-info">
+                                <?= htmlspecialchars(isset($order['pengiriman']['ekspedisi']) ? $order['pengiriman']['ekspedisi'] : '-') ?> - <?= htmlspecialchars(isset($order['pengiriman']['no_resi']) ? $order['pengiriman']['no_resi'] : '-') ?>
+                            </span>
+                            <small class="text-muted">(<?= htmlspecialchars(isset($order['pengiriman']['tanggal_kirim']) ? $order['pengiriman']['tanggal_kirim'] : '-') ?>)</small>
+                        <?php else : ?>
+                            <small class="text-muted">Sudah bayar, menunggu pengiriman.</small>
+                        <?php endif; ?>
+                    <?php else : ?>
+                        <small class="text-muted">Status kirim muncul setelah bayar.</small>
+                    <?php endif; ?>
                 </div>
-                <button type="button" class="btn btn-secondary btn-sm" disabled>
-                    <i class="fas fa-check-circle me-1"></i> Sudah Bayar
-                </button>
+                <div>
+                    <?php if (isset($order['status_pembayaran']) && $order['status_pembayaran'] === 'Bayar'): ?>
+                        <button type="button" class="btn btn-secondary btn-sm" disabled>
+                            <i class="fas fa-check-circle"></i>
+                            Sudah dibayar
+                        </button>
+                    <?php else : ?>
+                        <a href="<?= base_url('pembayaran/' . $order['id_pesanan']) ?>" class="btn btn-success btn-sm">
+                            <i class="fas fa-money-bill-wave"></i>
+                            Bayar Pesanan
+                        </a>
+                    <?php endif; ?>
+                </div>
             </div>
         </div>
     <?php endforeach; ?>

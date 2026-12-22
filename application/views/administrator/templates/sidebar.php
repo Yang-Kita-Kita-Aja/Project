@@ -60,6 +60,18 @@
                               <p>Produk</p>
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a href="<?= base_url('admin/pesanan') ?>" class="nav-link <?= ($this->uri->segment(2) == 'pesanan') ? 'active' : '' ?>">
+                              <i class="nav-icon fas fa-shopping-cart"></i>
+                              <p>Pesanan</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                          <a href="<?= base_url() ?>admin/laporan" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Laporan</p>
+                          </a>
+                        </li>
                     </ul>
                 </li>
                 <li class="nav-item">
