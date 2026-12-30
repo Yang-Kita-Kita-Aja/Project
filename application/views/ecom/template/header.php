@@ -400,7 +400,7 @@
                 <span class="brand-icon-pink">
                     <i class="fas fa-store"></i>
                 </span>
-                <span>Title</span>
+                <span>Gemes.in</span>
             </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample07" aria-controls="navbarsExample07" aria-expanded="false" aria-label="Toggle navigation">
