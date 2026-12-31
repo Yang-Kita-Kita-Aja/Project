@@ -33,11 +33,16 @@ class Pelanggan_model extends CI_Model
         return $query->row_array();
     }
 
-    public function check_login($email, $password)
+    public function check_login($email)
     {
-        $this->db->where('email', $email);
-        $this->db->where('password', $password);
-        return $this->db->get($this->_table)->row_array();
+        return $this->db->get_where($this->_table, array('email' => $email))->row_array();
+    }
+
+    public function update_password($id, $password_hash)
+    {
+        return $this->db
+            ->where('id_pelanggan', (int) $id)
+            ->update($this->_table, array('password' => $password_hash));
     }
 
     public function ubah($data, $id)

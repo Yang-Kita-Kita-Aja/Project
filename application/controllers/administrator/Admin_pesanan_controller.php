@@ -22,6 +22,7 @@ class Admin_pesanan_controller extends CI_Controller {
             $pesanan['items'] = $this->pesanan_produk_model->get_detailpesanan($id_pesanan);
             $pembayaran = $this->pembayaran_model->get_by_pesanan($id_pesanan);
             $pesanan['status_pembayaran'] = $pembayaran ? $pembayaran['status'] : 'Menunggu Pembayaran';
+            $pesanan['pembayaran'] = $pembayaran;
             $pesanan['pengiriman'] = $this->pengiriman_model->get_by_pesanan($id_pesanan);
         }
         unset($pesanan);
@@ -31,6 +32,31 @@ class Admin_pesanan_controller extends CI_Controller {
         $this->load->view('administrator/templates/sidebar');
         $this->load->view('administrator/pesanan/index',$data);
         $this->load->view('administrator/templates/footer');
+    }
+
+
+    public function verifikasi_pembayaran($id_pesanan = null)
+    {
+        if (empty($id_pesanan) || !ctype_digit((string) $id_pesanan)) {
+            show_404();
+            return;
+        }
+        if ($this->input->method() !== 'post') {
+            show_404();
+            return;
+        }
+        $pesanan = $this->pesanan_model->get_by_id((int) $id_pesanan);
+        $pembayaran = $this->pembayaran_model->get_by_pesanan((int) $id_pesanan);
+        if (!$pesanan || !$pembayaran || empty($pembayaran['bukti_bayar'])) {
+            $this->session->set_flashdata('message', '<div class="alert alert-warning">Bukti pembayaran belum tersedia.</div>');
+            redirect('admin/pesanan');
+            return;
+        }
+        $ok = $this->pembayaran_model->update($pembayaran['id_pembayaran'], array('status' => 'Bayar'));
+        $this->session->set_flashdata('message', $ok
+            ? '<div class="alert alert-success">Pembayaran pesanan #' . (int) $id_pesanan . ' berhasil dikonfirmasi.</div>'
+            : '<div class="alert alert-danger">Gagal mengonfirmasi pembayaran.</div>');
+        redirect('admin/pesanan');
     }
 
     public function cetak_struk($id_pesanan = null)

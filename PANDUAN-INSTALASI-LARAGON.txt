@@ -1,0 +1,15 @@
+PERBAIKAN PROJECT UNTUK LARAGON
+
+1. Backup folder Project lama dan export database dbpwb lama terlebih dahulu.
+2. Ekstrak isi folder Project dari ZIP ini ke C:\laragon\www\project\Project\ (index.php harus berada langsung di folder Project).
+3. Buat database baru bernama dbpwb di phpMyAdmin. Untuk menghindari tabel setengah-import, gunakan database kosong.
+4. Pilih database dbpwb > Import > pilih database/dbpwb_fixed.sql > Go.
+5. Pastikan application/config/database.php memakai host localhost, user root, password kosong, database dbpwb. Sesuaikan jika MySQL Laragon kamu memakai password.
+6. Pastikan Apache dan MySQL aktif di Laragon. Aktifkan mod_rewrite Apache bila belum aktif.
+7. Buka http://localhost/project/Project/ untuk halaman toko.
+8. Buka http://localhost/project/Project/admin/login untuk login admin.
+
+Login admin dari dump SQL: username admin, password admin.
+Catatan: password pada dump lama disimpan dengan MD5; ganti segera setelah login untuk penggunaan nyata.
+
+Kompatibilitas: proyek ini memakai CodeIgniter 3.1.11. index.php menonaktifkan tampilan E_DEPRECATED pada mode development agar notice dynamic-property PHP 8.2+ tidak merusak output/session. Ini mitigasi kompatibilitas; upgrade framework terencana tetap disarankan.

@@ -1,90 +1,67 @@
-<!-- Content Wrapper. Contains page content -->
 <div class="content-wrapper">
-	<!-- Content Header (Page header) -->
-	<div class="content-header">
-	    <div class="container-fluid">
-	        <div class="row mb-2 align-items-center">
-	            <div class="col-sm-6">
-	                <h1 class="m-0 text-dark font-weight-bold">
-	                    <i class="fas fa-tags mr-2 text-primary"></i> Ongkir
-	                </h1>
-	            </div><!-- /.col -->
-	            <div class="col-sm-6">
-	                <ol class="breadcrumb float-sm-right bg-transparent p-0 m-0">
-	                    <li class="breadcrumb-item"><a href="<?= base_url('admin') ?>">Home</a></li>
-						<li class="breadcrumb-item"><a href="<?= base_url('admin/ongkir2422500012') ?>">Ongkir</a></li>
-						<li class="breadcrumb-item active">Tambah Ongkir</li>
-	                </ol>
-	            </div><!-- /.col -->
-	        </div><!-- /.row -->
-	    </div><!-- /.container-fluid -->
-	</div><!-- /.content-header -->
+    <section class="content-header">
+        <div class="container-fluid">
+            <h1 class="font-weight-bold">Tambah Ongkir</h1>
+            <p class="text-muted mb-0">Tambahkan ekspedisi dan tarif pengiriman baru.</p>
+        </div>
+    </section>
+    <section class="content pb-4">
+        <div class="container-fluid">
+            <div class="card border-0 shadow-sm" style="max-width:760px;border-radius:14px;">
+                <div class="card-body p-4">
+                    <?php if ($this->session->flashdata('message')) echo $this->session->flashdata('message'); ?>
+                    <h5 class="font-weight-bold mb-4">Informasi Layanan Pengiriman</h5>
+<?php
+$old = isset($ongkir2422500012) && is_array($ongkir2422500012) ? $ongkir2422500012 : array();
+$nama = isset($old['nama_ekspedisi012']) ? $old['nama_ekspedisi012'] : '';
+$layanan = isset($old['jenis_layanan012']) ? $old['jenis_layanan012'] : '';
+$tarif = isset($old['tarif_per_kg012']) ? $old['tarif_per_kg012'] : '';
+$status = isset($old['status012']) ? $old['status012'] : 'Aktif';
+?>
 
-	<!-- Main content -->
-	<div class="content">
-		<div class="container-fluid">
-			<div class="row">
-				<div class="col-lg-12">
-					<div class="card">
-						<div class="card-body">
-							<h3 class="card-title font-weight-bold" style="font-size: 1.5rem;"><i class="fas fa-plus-circle mr-2 text-primary"></i>Tambah Ongkir</h3>
+<form method="post" action="<?= html_escape(current_url()); ?>">
+    <div class="form-group">
+        <label for="nama_ekspedisi012">Nama Ekspedisi</label>
+        <select name="nama_ekspedisi012" id="nama_ekspedisi012" class="form-control" required>
+            <option value="">-- Pilih Ekspedisi --</option>
+            <?php foreach (array('JNE', 'J&T Express', 'SiCepat', 'Pos Indonesia') as $opsi): ?>
+                <option value="<?= html_escape($opsi); ?>" <?= set_select('nama_ekspedisi012', $opsi, $nama === $opsi); ?>><?= html_escape($opsi); ?></option>
+            <?php endforeach; ?>
+        </select>
+        <small class="text-danger"><?= form_error('nama_ekspedisi012'); ?></small>
+    </div>
+    <div class="form-group">
+        <label for="jenis_layanan012">Jenis Layanan</label>
+        <select name="jenis_layanan012" id="jenis_layanan012" class="form-control" required>
+            <option value="">-- Pilih Jenis Layanan --</option>
+            <?php foreach (array('Reguler', 'Express', 'Same Day') as $opsi): ?>
+                <option value="<?= html_escape($opsi); ?>" <?= set_select('jenis_layanan012', $opsi, $layanan === $opsi); ?>><?= html_escape($opsi); ?></option>
+            <?php endforeach; ?>
+        </select>
+        <small class="text-danger"><?= form_error('jenis_layanan012'); ?></small>
+    </div>
+    <div class="form-group">
+        <label for="tarif_per_kg012">Tarif per Kg (Rp)</label>
+        <input type="number" min="0" step="1" name="tarif_per_kg012" id="tarif_per_kg012"
+               class="form-control" value="<?= set_value('tarif_per_kg012', $tarif); ?>" required>
+        <small class="text-danger"><?= form_error('tarif_per_kg012'); ?></small>
+    </div>
+    <div class="form-group">
+        <label for="status012">Status</label>
+        <select name="status012" id="status012" class="form-control" required>
+            <option value="Aktif" <?= set_select('status012', 'Aktif', $status === 'Aktif'); ?>>Aktif</option>
+            <option value="Tidak Aktif" <?= set_select('status012', 'Tidak Aktif', $status === 'Tidak Aktif'); ?>>Tidak Aktif</option>
+        </select>
+        <small class="text-danger"><?= form_error('status012'); ?></small>
+    </div>
 
-							<p class="card-text">
-								<form method="post">
-										<div class="mb-3">
-									<label for="nama_ekspedisi012" class="form-label">Nama Ekpedisi</label>
-									<select name="nama_ekspedisi012" id="nama_ekspedisi012" class="form-control">
-											<option value="" selected>-- Pilih Nama Ekspedisi --</option>
-											<option value="JNE">JNE</option>
-											<option value="JNT">J&T Express</option>
-											<option value="SICEPAT">SiCepat</option>
-											<option value="POS">Pos Indonesia</option>
-									</select>
-									<small class="text-danger"><em><?= form_error('nama_ekspedisi012') ?></em></small>
-							</div>
-
-									<div class="mb-3">
-									<label for="jenis_layanan012" class="form-label">Jenis Layanan</label>
-									<select name="jenis_layanan012" id="jenis_layanan012" class="form-control">
-											<option value="" selected>-- Pilih Jenis Layanan --</option>
-											<option value="Reguler">Reguler</option>
-											<option value="Express">Express</option>
-									</select>
-									<small class="text-danger"><em><?= form_error('jenis_layanan012') ?></em></small>
-							</div>
-
-							<div class="mb-3">
-									<label for="tarif_per_kg012" class="form-label">Tarif PerKg</label>
-									<div class="input-group">
-										<span class="input-group-text" id="basic-addon1">Rp</span>
-										<input type="number" name="tarif_per_kg012" id="tarif_per_kg012" class="form-control">
-									</div>
-								</div>
-
-									<div class="mb-3">
-									<label for="status012" class="form-label">Status</label>
-									<select name="status012" id="status012" class="form-control">
-											<option value="" selected>-- Pilih Status --</option>
-											<option value="Aktif">Aktif</option>
-											<option value="Tidak Aktif">Tidak Aktif</option>
-									</select>
-									<small class="text-danger"><em><?= form_error('status012') ?></em></small>
-							</div>
-
-									<button type="submit" class="btn btn-primary">Tambah</button>
-									<a href="<?= base_url('admin/ongkir2422500012') ?>" class="btn btn-danger">Kembali</a>
-								</form>
-							</p>
-						</div>
-					</div>
-
-				</div>
-				<!-- /.col-md-6 -->
-
-			</div>
-			<!-- /.row -->
-		</div><!-- /.container-fluid -->
-	</div>
-	<!-- /.content -->
+                    <div class="d-flex flex-wrap mt-4">
+                        <button type="submit" class="btn btn-primary mr-2"><i class="fas fa-save mr-1"></i> Simpan Ongkir</button>
+                        <a href="<?= base_url('admin/ongkir2422500012'); ?>" class="btn btn-outline-secondary">Kembali</a>
+                    </div>
+                </form>
+                </div>
+            </div>
+        </div>
+    </section>
 </div>
-<!-- /.content-wrapper -->

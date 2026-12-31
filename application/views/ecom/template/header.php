@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <meta name="description" content="" />
     <meta name="author" content="" />
-    <title>Dashboard - Title</title>
+    <title>Gemes.in | Toko Aksesoris</title>
     <!-- <link href="https://cdn.jsdelivr.net/npm/simple-datatables@latest/style.css" rel="stylesheet" /> -->
     <link href="<?= base_url() ?>assets/css/styles.css" rel="stylesheet" />
     <script src="<?= base_url() ?>assets/plugins/fontawesome/js/all.js" crossorigin="anonymous"></script>
@@ -270,7 +270,7 @@
             z-index: 3;
         }
 
-        .carousel-pink-wrap .carousel-indicators [data-bs-target] {
+        .carousel-pink-wrap .carousel-indicators [data-slide-to] {
             width: 10px;
             height: 6px;
             border-radius: 999px;
@@ -389,6 +389,68 @@
         .footer-divider {
             border-top: 1px solid #f5c6d6;
         }
+
+        /* Carousel interaction & motion refinement (Bootstrap 4.6.1) */
+        .carousel-pink-wrap .carousel-item {
+            backface-visibility: hidden;
+        }
+        .carousel-pink-wrap.carousel-fade .carousel-item {
+            opacity: 0;
+            transition: opacity .85s ease-in-out;
+            transform: none !important;
+        }
+        .carousel-pink-wrap.carousel-fade .carousel-item.active,
+        .carousel-pink-wrap.carousel-fade .carousel-item-next.carousel-item-left,
+        .carousel-pink-wrap.carousel-fade .carousel-item-prev.carousel-item-right {
+            opacity: 1;
+        }
+        .carousel-pink-wrap.carousel-fade .active.carousel-item-left,
+        .carousel-pink-wrap.carousel-fade .active.carousel-item-right {
+            opacity: 0;
+        }
+        .carousel-pink-wrap .carousel-item img {
+            transform: scale(1.045);
+            transition: transform 5.2s ease;
+            will-change: transform;
+        }
+        .carousel-pink-wrap .carousel-item.active img {
+            transform: scale(1);
+        }
+        .carousel-pink-wrap .carousel-caption {
+            opacity: 0;
+            transform: translate(-50%, 14px);
+            transition: opacity .65s ease .12s, transform .65s ease .12s;
+        }
+        .carousel-pink-wrap .carousel-item.active .carousel-caption {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+        .carousel-pink-wrap .carousel-indicators [data-slide-to] {
+            cursor: pointer;
+            padding: 0;
+            margin-left: 4px;
+            margin-right: 4px;
+            border: 0;
+            outline: none;
+        }
+        .carousel-pink-wrap .carousel-control-prev,
+        .carousel-pink-wrap .carousel-control-next {
+            cursor: pointer;
+        }
+        .carousel-pink-wrap .carousel-control-prev:focus .carousel-pink-ctrl,
+        .carousel-pink-wrap .carousel-control-next:focus .carousel-pink-ctrl {
+            outline: 3px solid rgba(250, 158, 188, .65);
+            outline-offset: 3px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .carousel-pink-wrap.carousel-fade .carousel-item,
+            .carousel-pink-wrap .carousel-item img,
+            .carousel-pink-wrap .carousel-caption,
+            .carousel-pink-wrap .carousel-pink-ctrl {
+                transition: none !important;
+            }
+        }
+
     </style>
 </head>
 
@@ -403,7 +465,7 @@
                 <span>Gemes.in</span>
             </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample07" aria-controls="navbarsExample07" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExample07" aria-controls="navbarsExample07" aria-expanded="false" aria-label="Toggle navigation">
                 <i class="fas fa-bars"></i>
             </button>
 
@@ -413,18 +475,18 @@
                         <a class="nav-link active" aria-current="page" href="<?= base_url() ?>">Home</a>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Kategori</a>
+                        <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" aria-expanded="false">Kategori</a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Action</a></li>
-                            <li><a class="dropdown-item" href="#">Another action</a></li>
-                            <li><a class="dropdown-item" href="#">Something else here</a></li>
+                            <li><a class="dropdown-item" href="<?= base_url('produk') ?>">Semua Produk</a></li>
+                            <li><a class="dropdown-item" href="<?= base_url('produk?kategori=5') ?>">Aksesoris Wanita</a></li>
+                            <li><a class="dropdown-item" href="<?= base_url('produk?kategori=6') ?>">Aksesoris Pria</a></li>
                         </ul>
                     </li>
                 </ul>
 
-                <form role="search" class="me-lg-3 mb-2 mb-lg-0 search-pink-wrap">
+                <form action="<?= base_url('produk') ?>" method="get" role="search" class="me-lg-3 mb-2 mb-lg-0 search-pink-wrap">
                     <i class="fas fa-search search-icon"></i>
-                    <input class="form-control search-pink-input" type="search" placeholder="Cari produk..." aria-label="Search">
+                    <input class="form-control search-pink-input" type="search" name="q" value="<?= html_escape(isset($keyword) ? $keyword : '') ?>" placeholder="Cari produk..." aria-label="Cari produk">
                 </form>
 
                 <?php if ($this->session->has_userdata('pelanggan_login')) : ?>

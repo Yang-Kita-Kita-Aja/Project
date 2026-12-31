@@ -12,6 +12,11 @@
         <?= $this->session->flashdata('message'); ?>
     <?php endif; ?>
 
+    <?php if (empty($pesanan)): ?>
+        <div class="alert alert-info">Belum ada pesanan. Silakan pilih produk terlebih dahulu.</div>
+        <a href="<?= base_url('produk') ?>" class="btn btn-pink-solid">Mulai Belanja</a>
+    <?php endif; ?>
+
     <?php foreach ($pesanan as $order): ?>
         <div class="card mb-4 shadow-sm">
             <!-- Header Card: ID Pesanan, Tanggal, dan Jumlah Jenis Produk -->
@@ -42,9 +47,11 @@
                                 <tr>
                                     <td class="ps-3">
                                         <div class="d-flex align-items-center">
-                                            <img src="<?= $item['gambar'] ?>"
-                                                alt="<?= htmlspecialchars($item['nama_produk']) ?>"
-                                                class="me-3 product-img rounded">
+                                            <?php if (!empty($item['gambar'])): ?>
+                                                <img src="<?= html_escape($item['gambar']) ?>" alt="<?= html_escape($item['nama_produk']) ?>" class="me-3 product-img rounded">
+                                            <?php else: ?>
+                                                <span class="me-3 product-img rounded bg-light text-muted d-inline-flex align-items-center justify-content-center"><i class="fas fa-image"></i></span>
+                                            <?php endif; ?>
                                             <strong><?= htmlspecialchars($item['nama_produk']) ?></strong>
                                         </div>
                                     </td>
@@ -86,7 +93,7 @@
                     <?php else : ?>
                         <a href="<?= base_url('pembayaran/' . $order['id_pesanan']) ?>" class="btn btn-success btn-sm">
                             <i class="fas fa-money-bill-wave"></i>
-                            Bayar Pesanan
+                            <?= !empty($order['pembayaran']['bukti_bayar']) ? 'Lihat / Perbarui Bukti' : 'Bayar Pesanan' ?>
                         </a>
                     <?php endif; ?>
                 </div>

@@ -99,7 +99,9 @@
 																		</label>
 																</form>
 
-								                    <a href="<?= base_url('admin/produk/hapus_gambar/' . $gambar['id_gambar']) ?>" class="btn btn-danger btn-sm w-100 font-weight-bold" onclick="return confirm('Apakah Anda yakin ingin menghapus gambar ini?')">Hapus</a>
+								                    <form action="<?= base_url('admin/produk/hapus_gambar/' . (int) $gambar['id_gambar']) ?>" method="post" onsubmit="return confirm('Hapus gambar ini?')" class="mt-2">
+					                    <button type="submit" class="btn btn-danger btn-sm w-100 font-weight-bold">Hapus</button>
+				                    </form>
 								                </div>
 								            </div>
 								        </div>

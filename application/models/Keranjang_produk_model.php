@@ -28,6 +28,19 @@ class Keranjang_produk_model extends CI_Model
         return ($this->db->affected_rows() != 1) ? false : true;
     }
 
+    // Pastikan item benar-benar berada di keranjang milik pelanggan yang sedang login.
+    public function get_by_id_for_pelanggan($id_keranjang_produk, $pelanggan_id)
+    {
+        return $this->db
+            ->select('keranjang_produk.*')
+            ->from($this->_table)
+            ->join('keranjang', 'keranjang.id_keranjang = keranjang_produk.keranjang_id')
+            ->where('keranjang_produk.id_keranjang_produk', (int) $id_keranjang_produk)
+            ->where('keranjang.pelanggan_id', (int) $pelanggan_id)
+            ->get()
+            ->row_array();
+    }
+
     // Ambil data berdasarkan id_keranjang_produk
     public function get_by_id($id)
     {
@@ -51,6 +64,12 @@ class Keranjang_produk_model extends CI_Model
         $this->db->update($this->_table, $data);
 
         return ($this->db->affected_rows() != 1) ? false : true;
+    }
+
+    // Hapus seluruh item dari satu keranjang (berbeda dengan hapus berdasarkan id item).
+    public function hapus_by_keranjang($keranjang_id)
+    {
+        return $this->db->delete($this->_table, array('keranjang_id' => (int) $keranjang_id));
     }
 
     // Hapus data keranjang_produk

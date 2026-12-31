@@ -1,102 +1,88 @@
 <style>
-    .image-produk {
-        width: 100%
-    }
-
-    .image-nav {
-        width: 100%;
-        padding: 8%
-    }
+.product-detail-shell{background:#fff;border:1px solid #f6d1de;border-radius:20px;box-shadow:0 10px 28px rgba(184,74,112,.08);overflow:hidden}
+.product-gallery{background:linear-gradient(145deg,#fff7fa,#fff);padding:22px;border-radius:18px}
+.image-produk{width:100%;height:440px;object-fit:contain;border-radius:14px;background:#fff}
+.image-nav{width:100%;height:105px;object-fit:contain;padding:8px;border:1px solid #f6d1de;border-radius:10px;background:#fff}
+.produk-detail{padding:clamp(20px,4vw,42px)}
+.product-category-pill{display:inline-block;background:#fff0f5;color:#a93f68;border-radius:999px;padding:6px 13px;font-size:.8rem;font-weight:700}
+.product-price{font-size:1.8rem;color:#b84a70;font-weight:800}
+.product-stock{color:#6b5960}
+.product-qty{max-width:130px;border-radius:10px}
+@media(max-width:767px){.image-produk{height:300px}.produk-detail{padding:22px}}
 </style>
-<?php if ($this->session->flashdata('message')): ?>
-    <div class="alert alert-info alert-dismissible fade show" role="alert">
-        <?= $this->session->flashdata('message'); ?>
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+
+<div class="container my-4 my-md-5">
+    <?php if ($this->session->flashdata('message')): ?>
+        <?= $this->session->flashdata('message') ?>
+    <?php endif; ?>
+
+    <div class="mb-3">
+        <a href="<?= base_url() ?>">Beranda</a>
+        <span class="text-muted mx-2">/</span>
+        <a href="<?= base_url('produk') ?>">Produk</a>
+        <span class="text-muted mx-2">/</span>
+        <span class="text-muted"><?= html_escape($produk['nama'] ?? 'Detail Produk') ?></span>
     </div>
-<?php endif; ?>
 
-<div class="container mb-3 mt-4">
-    <div class="p-5 mb-4 bg-light rounded-3">
-        <div class="container-fluid py-1 text-center">
-            <h4><?= $produk['nama'] ?></h4>
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb justify-content-center text-small">
-                    <li class="breadcrumb-item"><a href="<?= base_url() ?>">Home</a></li>
-                    <li class="breadcrumb-item active" aria-current="page"><?= $kategori['nama'] ?></li>
-                </ol>
-            </nav>
-        </div>
-        </div>
-
-    <div class="row">
-        <div class="col-5">
-            <div class="product-slick mb-2">
-                <?php foreach ($list_gambar as $gambar) : ?>
-                    <div><img src="<?= base_url('uploads/produk') ?>/<?= $gambar['nama_gambar'] ?>" alt="" class="image-produk img-fluid"></div>
-                <?php endforeach ?>
-            </div>
-            <div class="row">
-                <div class="col-12 p-2">
-                    <div class="slider-nav">
-                        <?php foreach ($list_gambar as $gambar) : ?>
-                            <div><img src="<?= base_url('uploads/produk') ?>/<?= $gambar['nama_gambar'] ?>" alt="" class=" image-nav img-fluid"></div>
-                        <?php endforeach ?>
-                    </div>
+    <div class="product-detail-shell">
+        <div class="row no-gutters">
+            <div class="col-lg-6 p-3 p-md-4">
+                <div class="product-gallery">
+                    <?php if (!empty($list_gambar)): ?>
+                        <div class="product-slick mb-3">
+                            <?php foreach ($list_gambar as $gambar): ?>
+                                <div>
+                                    <img src="<?= base_url('uploads/produk/' . rawurlencode($gambar['nama_gambar'])) ?>"
+                                         alt="<?= html_escape($produk['nama'] ?? 'Foto produk') ?>"
+                                         class="image-produk"
+                                         onerror="this.onerror=null;this.src='<?= base_url('assets/img/no-image.svg') ?>';">
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                        <?php if (count($list_gambar) > 1): ?>
+                            <div class="slider-nav">
+                                <?php foreach ($list_gambar as $gambar): ?>
+                                    <div><img src="<?= base_url('uploads/produk/' . rawurlencode($gambar['nama_gambar'])) ?>" alt="Thumbnail <?= html_escape($produk['nama'] ?? 'Produk') ?>" class="image-nav"></div>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
+                    <?php else: ?>
+                        <div class="d-flex flex-column align-items-center justify-content-center text-muted" style="min-height:320px">
+                            <img src="<?= base_url('assets/img/no-image.svg') ?>" alt="Gambar produk belum tersedia" style="width:120px;opacity:.65">
+                            <p class="mt-3 mb-0">Foto produk belum tersedia.</p>
+                        </div>
+                    <?php endif; ?>
                 </div>
             </div>
 
-        </div>
-        <div class="col">
-            <div class="produk-detail">
-                <div class="pro-group">
-                    <h2><?= $produk['nama'] ?></h2>
-                    <h5>Rp <?= number_format($produk['harga']) ?> </h5>
-                    <p>ID Produk: <?= $produk['id_produk'] ?></p>
-                    <p>STOK: <?= $produk['stok'] ?></p>
-                    <div class="produk-order mb-0">
-                        <h6 class="product-title">jumlah beli</h6>
-                        <form action="<?= base_url("keranjang/tambah") ?>" method="post">
-                            <input type="hidden" name="id_produk" value="<?= $produk['id_produk'] ?>">
-                            <div class="input-group">
-                                <input class="form-control" name="jumlah" type="number" value="1">
-                            </div>
-                            <div class="product-buttons mt-4 mb-4">
-                                <button type="submit" class="btn btn-primary"><i class="fa fa-shopping-cart"></i>
-                                    tambah ke keranjang</button>
-                            </div>
-                        </form>
-                    </div>
+            <div class="col-lg-6">
+                <div class="produk-detail">
+                    <span class="product-category-pill"><?= html_escape($kategori['nama'] ?? 'Kategori belum diatur') ?></span>
+                    <h1 class="h2 font-weight-bold mt-3 mb-2"><?= html_escape($produk['nama'] ?? '') ?></h1>
+                    <div class="product-price mb-3">Rp <?= number_format((float) ($produk['harga'] ?? 0), 0, ',', '.') ?></div>
+                    <p class="product-stock mb-4">
+                        <i class="fas fa-box-open mr-1"></i>
+                        Stok tersedia: <strong><?= (int) ($produk['stok'] ?? 0) ?></strong>
+                    </p>
 
-                    <div class="deskripsi">
-                        <h4>Deskripsi:</h4>
-                        <p><?= $produk['deskripsi'] ?></p>
-                    </div>
+                    <form action="<?= base_url('keranjang/tambah') ?>" method="post" class="mb-4">
+                        <input type="hidden" name="id_produk" value="<?= (int) ($produk['id_produk'] ?? 0) ?>">
+                        <div class="form-group">
+                            <label for="jumlah" class="font-weight-bold">Jumlah pembelian</label>
+                            <input id="jumlah" class="form-control product-qty" name="jumlah" type="number"
+                                   value="1" min="1" max="<?= max(1, (int) ($produk['stok'] ?? 0)) ?>" required
+                                   <?= ((int) ($produk['stok'] ?? 0) < 1) ? 'disabled' : '' ?>>
+                        </div>
+                        <button type="submit" class="btn btn-pink-solid btn-lg" <?= ((int) ($produk['stok'] ?? 0) < 1) ? 'disabled' : '' ?>>
+                            <i class="fas fa-shopping-cart mr-2"></i><?= ((int) ($produk['stok'] ?? 0) < 1) ? 'Stok Habis' : 'Tambah ke Keranjang' ?>
+                        </button>
+                    </form>
+
+                    <hr style="border-color:#f6d1de">
+                    <h5 class="font-weight-bold">Deskripsi Produk</h5>
+                    <p class="text-muted mb-0"><?= nl2br(html_escape($produk['deskripsi'] ?? 'Belum ada deskripsi produk.')) ?></p>
                 </div>
             </div>
         </div>
     </div>
 </div>
-
-<script>
-    $(document).ready(function() {
-      console.log('kucing garong')
-        $('.product-slick').slick({
-            slidesToShow: 1,
-            slidesToScroll: 1,
-            arrows: false,
-            fade: true,
-            asNavFor: '.slider-nav'
-        });
-        $('.slider-nav').slick({
-            slidesToShow: 3,
-            slidesToScroll: 1,
-            asNavFor: '.product-slick',
-            dots: true,
-            centerMode: true,
-            focusOnSelect: true
-        });
-        // $('.your-class').slick({
-        //      setting - name: setting - value
-        // });
-    });
-</script>

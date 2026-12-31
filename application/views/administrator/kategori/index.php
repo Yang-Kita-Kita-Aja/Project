@@ -64,9 +64,9 @@
 											        <span class="badge bg-success"><i class="fas fa-edit"></i> Ubah</span>
 											   </a>
 											   &nbsp;&nbsp;
-											   <a href="<?= base_url('admin/kategori/hapus/') ?><?= $kategori['id_kategori'] ?>" onclick="return confirm('Yakin ingin menghapus data ini?')">
-											        <span class="badge bg-danger"><i class="fas fa-trash"></i> Hapus</span>
-											   </a>
+											   <form action="<?= base_url('admin/kategori/hapus/' . (int) $kategori['id_kategori']) ?>" method="post" class="d-inline" onsubmit="return confirm('Hapus kategori ini? Kategori yang masih digunakan produk tidak dapat dihapus.')">
+												<button type="submit" class="badge bg-danger border-0"><i class="fas fa-trash"></i> Hapus</button>
+											</form>
 											</td>
 										</tr>
 									<?php 

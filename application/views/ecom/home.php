@@ -166,6 +166,9 @@
             <?php
             $gambar       = $gambar_model->get_by_produk_id($value['id_produk']);
             $nama_gambar  = (isset($gambar[0]['nama_gambar']) && $gambar[0]['nama_gambar'] !== '') ? $gambar[0]['nama_gambar'] : '';
+            // Pastikan file gambar benar-benar ada agar browser tidak menampilkan ikon gambar rusak.
+            $path_gambar  = FCPATH . 'uploads/produk/' . $nama_gambar;
+            $gambar_tersedia = ($nama_gambar !== '' && is_file($path_gambar));
             $nama_produk  = isset($value['pd_nama']) ? $value['pd_nama'] : '';
             $harga_produk = isset($value['harga']) ? $value['harga'] : 0;
             $url_produk   = base_url('produk/' . $value['id_produk']);
@@ -173,10 +176,10 @@
             <div class="col">
                 <div class="card produk-card">
                     <a href="<?= $url_produk ?>" class="produk-img-wrap">
-                        <?php if ($nama_gambar !== '') : ?>
-                            <img src="<?= base_url('uploads/produk/' . $nama_gambar) ?>" alt="<?= htmlspecialchars($nama_produk, ENT_QUOTES, 'UTF-8') ?>">
+                        <?php if ($gambar_tersedia) : ?>
+                            <img loading="lazy" src="<?= base_url('uploads/produk/' . rawurlencode($nama_gambar)) ?>" alt="<?= htmlspecialchars($nama_produk, ENT_QUOTES, 'UTF-8') ?>">
                         <?php else : ?>
-                            <div class="produk-img-placeholder">Tidak ada gambar</div>
+                            <div class="produk-img-placeholder"><i class="fas fa-image mr-2"></i>Gambar belum tersedia</div>
                         <?php endif; ?>
                     </a>
 
@@ -190,7 +193,7 @@
                                 <small>Rp</small>
                                 <span><?= number_format($harga_produk, 0, ',', '.') ?></span>
                             </div>
-                            <span class="produk-terjual">2 terjual</span>
+                            <span class="produk-terjual">Stok <?= (int) $value['stok'] ?></span>
                         </div>
                     </div>
                 </div>
@@ -201,5 +204,5 @@
 </div>
 
 <div class="container mt-4 mb-5 text-center">
-    <button type="button" class="btn btn-pink-outline">Lihat Semua Produk</button>
+    <a href="<?= base_url('produk') ?>" class="btn btn-pink-outline">Lihat Semua Produk</a>
 </div>

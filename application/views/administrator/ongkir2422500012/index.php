@@ -1,88 +1,90 @@
-<!-- Content Wrapper. Contains page content -->
 <div class="content-wrapper">
-	<!-- Content Header (Page header) -->
-	<div class="content-header">
-	    <div class="container-fluid">
-	        <div class="row mb-2 align-items-center">
-	            <div class="col-sm-6">
-	                <h1 class="m-0 text-dark font-weight-bold">
-	                    <i class="fas fa-tags mr-2 text-primary"></i> Ongkir
-	                </h1>
-	            </div><!-- /.col -->
-	            <div class="col-sm-6">
-	                <ol class="breadcrumb float-sm-right bg-transparent p-0 m-0">
-	                    <li class="breadcrumb-item"><a href="<?= base_url('admin') ?>"> Home</a></li>
-	                    <li class="breadcrumb-item active">Ongkir</li>
-	                </ol>
-	            </div><!-- /.col -->
-	        </div><!-- /.row -->
-	    </div><!-- /.container-fluid -->
-	</div><!-- /.content-header -->
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+                <div>
+                    <h1 class="font-weight-bold mb-1">Manajemen Ongkir</h1>
+                    <p class="text-muted mb-0">Atur ekspedisi, jenis layanan, dan tarif pengiriman produk.</p>
+                </div>
+                <ol class="breadcrumb bg-transparent p-0 m-0">
+                    <li class="breadcrumb-item"><a href="<?= base_url('admin') ?>">Dashboard</a></li>
+                    <li class="breadcrumb-item active">Ongkir</li>
+                </ol>
+            </div>
+        </div>
+    </section>
 
-	<!-- Main content -->
-	<div class="content">
-		<div class="container-fluid">
-			<div class="row">
-				<div class="col-lg-12">
-					<div class="card">
-						<div class="card-body">
-							<h5 class="card-title" style="font-size: 1.5rem;"><b>Data Ongkir</b></h5>
-							<div class="clearfix"></div>
-							<br>
-							
-							<!-- Tombol Tambah -->
-							<a href="<?= base_url('admin/ongkir2422500012/tambah') ?>" class="btn btn-labeled btn-primary mb-3">
-								<span class="btn-label"><i class="fas fa-plus-circle"></i></span> Tambah Ongkir
-							</a>
+    <section class="content pb-4">
+        <div class="container-fluid">
+            <?php if ($this->session->flashdata('message')): ?>
+                <?= $this->session->flashdata('message'); ?>
+            <?php endif; ?>
 
-							<!-- Flashdata Message -->
-							<?php if ($this->session->flashdata('message')) : ?>
-								<?= $this->session->flashdata('message') ?>
-							<?php endif ?>
+            <div class="card border-0 shadow-sm" style="border-radius:14px;">
+                <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center flex-wrap">
+                    <div>
+                        <h3 class="card-title font-weight-bold">Daftar Tarif Pengiriman</h3>
+                        <div class="text-muted small mt-1">Kelola pilihan ongkir yang tersedia untuk pelanggan.</div>
+                    </div>
+                    <a href="<?= base_url('admin/ongkir2422500012/tambah') ?>" class="btn btn-primary mt-2 mt-md-0">
+                        <i class="fas fa-plus mr-1"></i> Tambah Ongkir
+                    </a>
+                </div>
 
-							<!-- Tabel Data -->
-							<table class="table table-bordered table-hover">
-								<thead>
-									<tr>
-										<th style="width: 45px;" class="text-center">No.</th>
-										<th>Nama Ekspedisi</th>
-										<th>Jenis Layanan</th>
-										<th>Tarif PerKg</th>
-										<th>Status</th>
-										<th class="text-center">Action</th>
-									</tr>
-								</thead>
-								<tbody>
-									<?php 
-									$no = 1;
-									foreach ($list_ongkir2422500012 as $ongkir2422500012) : 
-									?>
-										<tr data-widget="expandable-table" aria-expanded="false">
-											<td class="text-center"><?= $no ?></td>
-											<td><?= $ongkir2422500012['nama_ekspedisi012'] ?></td>
-											<td><?= $ongkir2422500012['jenis_layanan012'] ?></td>
-											<td><?= $ongkir2422500012['tarif_per_kg012'] ?></td>
-											<td><?= $ongkir2422500012['status012'] ?></td>
-											<td class="text-center">
-											   <a href="<?= base_url('admin/ongkir2422500012/ubah/') ?><?= $ongkir2422500012['id_ongkir012'] ?>">
-											        <span class="badge bg-success"><i class="fas fa-edit"></i> Ubah</span>
-											   </a>
-											   &nbsp;&nbsp;
-											   <a href="<?= base_url('admin/ongkir2422500012/hapus/') ?><?= $ongkir2422500012['id_ongkir012'] ?>" onclick="return confirm('Yakin ingin menghapus data ini?')">
-											        <span class="badge bg-danger"><i class="fas fa-trash"></i> Hapus</span>
-											   </a>
-											</td>
-										</tr>
-									<?php 
-										$no++; 
-									endforeach 
-									?>
-								</tbody>
-							</table>
-						</div>
-					</div>
-				</div><!-- /.col-md-6 -->
-			</div><!-- /.row -->
-		</div><!-- /.container-fluid -->
-	</div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-bordered mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="text-center" style="width:60px;">No.</th>
+                                    <th>Ekspedisi</th>
+                                    <th>Jenis Layanan</th>
+                                    <th class="text-right">Tarif / Kg</th>
+                                    <th class="text-center">Status</th>
+                                    <th class="text-center" style="width:150px;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            <?php if (!empty($list_ongkir2422500012)): ?>
+                                <?php $no = 1; foreach ($list_ongkir2422500012 as $ongkir): ?>
+                                <tr>
+                                    <td class="text-center"><?= $no++; ?></td>
+                                    <td class="font-weight-bold"><?= html_escape($ongkir['nama_ekspedisi012']); ?></td>
+                                    <td><?= html_escape($ongkir['jenis_layanan012']); ?></td>
+                                    <td class="text-right">Rp <?= number_format((float)$ongkir['tarif_per_kg012'], 0, ',', '.'); ?></td>
+                                    <td class="text-center">
+                                        <?php if ($ongkir['status012'] === 'Aktif'): ?>
+                                            <span class="badge badge-success px-3 py-2">Aktif</span>
+                                        <?php else: ?>
+                                            <span class="badge badge-secondary px-3 py-2">Tidak Aktif</span>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td class="text-center text-nowrap">
+                                        <a class="btn btn-sm btn-outline-primary" title="Ubah"
+                                           href="<?= base_url('admin/ongkir2422500012/ubah/' . (int)$ongkir['id_ongkir012']); ?>">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <form class="d-inline" method="post"
+                                              action="<?= base_url('admin/ongkir2422500012/hapus/' . (int) $ongkir['id_ongkir012']); ?>"
+                                              onsubmit="return confirm('Hapus tarif ongkir ini?');">
+                                            <button class="btn btn-sm btn-outline-danger" type="submit" title="Hapus">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                <?php endforeach; ?>
+                            <?php else: ?>
+                                <tr><td colspan="6" class="text-center text-muted py-4">
+                                    <i class="fas fa-truck fa-2x mb-2 d-block"></i>
+                                    Belum ada tarif pengiriman. Klik "Tambah Ongkir" untuk menambahkan data.
+                                </td></tr>
+                            <?php endif; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 </div>

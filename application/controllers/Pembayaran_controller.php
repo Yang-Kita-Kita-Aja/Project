@@ -36,20 +36,8 @@ class Pembayaran_controller extends CI_Controller
 
         // Ambil pembayaran yang sudah ada
         $pembayaran = $this->pembayaran_model->get_by_pesanan($pesanan_id);
-        // Hitung total berdasarkan detail pesanan
-        $detail = $this->pesanan_produk_model->get_by_id_pesanan($pesanan_id);
-        $total = 0;
-
-        foreach ($detail as $item) {
-            $produk = $this->db
-                ->where('id_produk', $item['produk_id'])
-                ->get('produk')
-                ->row_array();
-
-            if ($produk) {
-                $total += (int) $produk['harga'] * (int) $item['jumlah'];
-            }
-        }
+        // Tagihan dikunci saat checkout; perubahan harga katalog tidak mengubah pesanan lama.
+        $total = (int) $pesanan['total_pesanan'];
 
         if ($this->input->method() === 'post') {
             if ($pembayaran && $pembayaran['status'] === 'Bayar') {
@@ -88,22 +76,41 @@ class Pembayaran_controller extends CI_Controller
                     'pesanan_id'  => $pesanan_id,
                     'total_bayar' => $total,
                     'bukti_bayar' => $upload['file_name'],
-                    'status'      => 'Bayar'
+                    'status'      => 'Menunggu Pembayaran'
                 ];
 
                 if ($pembayaran) {
-                    // Ganti bukti jika pembayaran belum diverifikasi
-                    $this->pembayaran_model->update($pembayaran['id_pembayaran'], $data_pembayaran);
+                    // Replace the pending proof only after the database update succeeds.
+                    $saved = $this->pembayaran_model->update($pembayaran['id_pembayaran'], $data_pembayaran);
                 } else {
-                    $this->pembayaran_model->insert($data_pembayaran);
+                    $saved = $this->pembayaran_model->insert($data_pembayaran);
                 }
 
-                $this->session->set_flashdata(
-                    'message',
-                    '<div class="alert alert-success">
-                        Bukti pembayaran berhasil diunggah. Silakan menunggu verifikasi admin.
-                    </div>'
-                );
+                if ($saved) {
+                    if ($pembayaran && !empty($pembayaran['bukti_bayar']) && $pembayaran['bukti_bayar'] !== $upload['file_name']) {
+                        $old_path = FCPATH . 'uploads/pembayaran/' . basename($pembayaran['bukti_bayar']);
+                        if (is_file($old_path)) {
+                            @unlink($old_path);
+                        }
+                    }
+                    $this->session->set_flashdata(
+                        'message',
+                        '<div class="alert alert-success">Bukti pembayaran berhasil diunggah. Silakan menunggu verifikasi admin.</div>'
+                    );
+                } else {
+                    $new_path = FCPATH . 'uploads/pembayaran/' . basename($upload['file_name']);
+                    if (is_file($new_path)) {
+                        @unlink($new_path);
+                    }
+                    $data['error_upload'] = '<div class="alert alert-danger">File berhasil diunggah, tetapi data pembayaran gagal disimpan. Silakan coba lagi.</div>';
+                    $data['pesanan'] = $pesanan;
+                    $data['pembayaran'] = $pembayaran;
+                    $data['total'] = $total;
+                    $this->load->view('ecom/template/header');
+                    $this->load->view('ecom/pembayaran', $data);
+                    $this->load->view('ecom/template/footer');
+                    return;
+                }
 
                 redirect('pembayaran/' . $pesanan_id);
                 return;

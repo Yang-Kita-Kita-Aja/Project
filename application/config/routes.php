@@ -27,7 +27,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 |
 | There are three reserved routes:
 |
-|	$route['default_controller'] = 'welcome';
+|	$route['default_controller'] = 'dashboard';
 |
 | This route indicates which controller class should be loaded if the
 | URI contains no data. In the above example, the "welcome" class
@@ -49,6 +49,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | Examples:	my-controller/index	-> my_controller/index
 |		my-controller/my-method	-> my_controller/my_method
 */
+
 $route['default_controller'] = 'dashboard';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
@@ -72,6 +73,12 @@ $route['admin/produk/hapus/(:num)'] = 'administrator/produk_controller/hapus_pro
 $route['admin/produk/hapus_gambar/(:num)'] = 'administrator/produk_controller/hapus_gambar/$1';
 $route['admin/produk/ubah_satu_gambar/(:num)'] = 'administrator/produk_controller/ubah_satu_gambar/$1';
 
+//admin-ongkir2422500012
+$route['admin/ongkir2422500012'] = 'administrator/ongkir2422500012_controller/index';
+$route['admin/ongkir2422500012/tambah'] = 'administrator/ongkir2422500012_controller/tambah_ongkir2422500012';
+$route['admin/ongkir2422500012/ubah/(:num)'] = 'administrator/ongkir2422500012_controller/ubah_ongkir2422500012/$1';
+$route['admin/ongkir2422500012/hapus/(:num)'] = 'administrator/ongkir2422500012_controller/hapus_ongkir2422500012/$1';
+
 #pelanggan
 $route['login'] = 'pelanggan_controller/login';
 $route['register'] = 'pelanggan_controller/register';
@@ -79,7 +86,7 @@ $route['logout'] = 'pelanggan_controller/logout';
 $route['profil'] = 'pelanggan_controller/profil';
 
 #ecom
-$route['produk'] = 'produk_controller/detail';
+$route['produk'] = 'produk_controller/index';
 $route['produk/(:num)'] = 'produk_controller/detail/$1';
 
 #Keranjang
@@ -97,6 +104,7 @@ $route['pembayaran/(:num)'] = 'pembayaran_controller/index/$1';
 
 #Pesanan Admin
 $route['admin/pesanan'] = 'administrator/admin_pesanan_controller/index';
+$route['admin/pesanan/verifikasi/(:num)'] = 'administrator/admin_pesanan_controller/verifikasi_pembayaran/$1';
 $route['admin/pesanan/cetak/(:num)'] = 'administrator/admin_pesanan_controller/cetak_struk/$1';
 $route['admin/pesanan/input-kirim/(:num)'] = 'administrator/admin_pesanan_controller/input_pengiriman/$1';
 $route['admin/pesanan/data-kirim/(:num)'] = 'administrator/admin_pesanan_controller/data_kirim/$1';

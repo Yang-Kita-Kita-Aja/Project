@@ -28,9 +28,26 @@ class Pelanggan_controller extends CI_Controller
     private function __login()
     {
         $email = $this->input->post('email');
-        $password = md5($this->input->post('password'));
-        $check = $this->pelanggan_model->check_login($email, $password);
-        if ($check) {
+        $password = (string) $this->input->post('password');
+        $check = $this->pelanggan_model->check_login($email);
+        $password_ok = FALSE;
+
+        if ($check && isset($check['password'])) {
+            $stored = (string) $check['password'];
+            if (password_get_info($stored)['algo'] !== NULL && password_verify($password, $stored)) {
+                $password_ok = TRUE;
+            } elseif (hash_equals($stored, md5($password))) {
+                // Keep old accounts working, then replace the weak MD5 hash.
+                $password_ok = TRUE;
+                $this->pelanggan_model->update_password(
+                    $check['id_pelanggan'],
+                    password_hash($password, PASSWORD_DEFAULT)
+                );
+            }
+        }
+
+        if ($check && $password_ok) {
+            $this->session->sess_regenerate(TRUE);
             $session_data = array(
                 'id'  => $check['id_pelanggan'],
                 'email'       => $check['email'],
@@ -69,8 +86,8 @@ class Pelanggan_controller extends CI_Controller
         $this->form_validation->set_rules('kota', 'Kota Tinggal', 'required');
         $this->form_validation->set_rules('kodepos', 'Kode POS', 'required');
         $this->form_validation->set_rules('provinsi', 'Provinsi', 'required');
-        $this->form_validation->set_rules('email', 'Alamat Email', 'required');
-        $this->form_validation->set_rules('password', 'Password', 'required');
+        $this->form_validation->set_rules('email', 'Alamat Email', 'required|valid_email');
+        $this->form_validation->set_rules('password', 'Password', 'required|min_length[6]');
         if ($this->form_validation->run() !== FALSE) {
             $this->__register();
         } else {
@@ -88,7 +105,7 @@ class Pelanggan_controller extends CI_Controller
         if (!($this->pelanggan_model->get_by_email($email))) {
             $data = [
                 'email' => $email,
-                'password' => md5($this->input->post('password')),
+                'password' => password_hash((string) $this->input->post('password'), PASSWORD_DEFAULT),
                 'nama_pelanggan' => ucwords($this->input->post('nama')),
                 'telp_pelanggan' => $this->input->post('nopon'),
                 'alamat' => ucwords($this->input->post('alamat')),

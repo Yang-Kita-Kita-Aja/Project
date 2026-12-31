@@ -10,6 +10,11 @@ class produk_kategori_model extends CI_Model {
         return $query->result_array();
     }
 
+    public function has_products($id)
+    {
+        return $this->db->where('kategori_id', (int) $id)->count_all_results('produk') > 0;
+    }
+
     public function tambah($data) {
         $this->db->insert($this->_table, $data);
         return ($this->db->affected_rows() != 1) ? false : true;
@@ -22,14 +27,12 @@ class produk_kategori_model extends CI_Model {
     }
 
     public function ubah($id, $data) {
-        $this->db->where('id_kategori', $id);
-        $this->db->update($this->_table, $data);
-        return ($this->db->affected_rows() >= 0) ? true : false;
+        $this->db->where('id_kategori', (int) $id);
+        return $this->db->update($this->_table, $data);
     }
 
     public function hapus($id) {
-        $this->db->delete($this->_table, array('id_kategori' => $id));
-        return ($this->db->affected_rows() != 1) ? false : true;
+        return $this->db->delete($this->_table, array('id_kategori' => (int) $id));
     }
 }
 ?>

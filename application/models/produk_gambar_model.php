@@ -6,7 +6,7 @@ class produk_gambar_model extends CI_Model {
     private $_table = "produk_gambar";
 
     public function tambah($data) {
-        $this->db->insert($this->_table, $data);
+        return $this->db->insert($this->_table, $data);
     }
 
     public function get_by_produk_id($id) {
@@ -20,6 +20,6 @@ class produk_gambar_model extends CI_Model {
     }
 
     public function hapus($id) {
-        $this->db->delete($this->_table, array('id_gambar' => $id));
+        return $this->db->delete($this->_table, array('id_gambar' => (int) $id));
     }
 }

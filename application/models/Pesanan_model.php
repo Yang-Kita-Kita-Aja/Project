@@ -46,6 +46,7 @@ class Pesanan_model extends CI_Model
     public function get_by_pelanggan($pelanggan_id)
     {
         $this->db->where('pelanggan_id', $pelanggan_id);
+        $this->db->order_by('tanggal_pesanan', 'DESC');
         $query = $this->db->get($this->_table);
         return $query->result_array();
     }

@@ -10,7 +10,7 @@ class Admin_auth_controller extends CI_Controller {
     }
 
     public function index() {
-        $data['title'] = 'Gemes.in';
+        $data['title'] = 'Ila Pet Shop';
 
         $this->form_validation->set_rules('inputUsername', 'Username', 'required');
         $this->form_validation->set_rules('inputPassword', 'Password', 'required');
@@ -26,8 +26,25 @@ class Admin_auth_controller extends CI_Controller {
     private function _login() {
         $username = $this->input->post('inputUsername');
         $password = $this->input->post('inputPassword');
-        $check = $this->Administrator_model->check_login($username, md5($password));
-        if ($check) {
+        $check = $this->Administrator_model->check_login($username);
+        $password_ok = FALSE;
+
+        if ($check && isset($check['password'])) {
+            $stored = (string) $check['password'];
+            if (password_get_info($stored)['algo'] !== NULL && password_verify($password, $stored)) {
+                $password_ok = TRUE;
+            } elseif (hash_equals($stored, md5($password))) {
+                // Legacy MD5 accounts are upgraded automatically after successful login.
+                $password_ok = TRUE;
+                $this->Administrator_model->update_password(
+                    $check['id_admin'],
+                    password_hash($password, PASSWORD_DEFAULT)
+                );
+            }
+        }
+
+        if ($check && $password_ok) {
+            $this->session->sess_regenerate(TRUE);
             // jika ada
             $session_data = array(
                 'id' => $check['id_admin'],

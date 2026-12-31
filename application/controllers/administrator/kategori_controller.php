@@ -63,43 +63,29 @@ class kategori_controller extends CI_Controller {
     }
 
     public function hapus_kategori($id) {
-        $kategori = $this->produk_kategori_model->get_by_id($id);
-        if ($kategori) {
-            $hapus = $this->produk_kategori_model->hapus($id);
-                if ($hapus) {
-                    $this->session->set_flashdata('message', '
-                    <div class="alert alert-success d-flex align-items-center alert-dismissible fade show" role="alert">
-                        <div>
-                            Berhasil Hapus Kategori-!
-                        </div>
-                    </div>
-                    ');
-                } 
-
-                else {
-                    $this->session->set_flashdata('message', '
-                    <div class="alert alert-danger d-flex align-items-center alert-dismissible fade show" role="alert">
-                        <div>
-                            Gagal Hapus Kategori-!
-                        </div>
-                    </div>
-                    ');
-                }
-                    redirect('admin/kategori');
-
-        } 
-
-        else {
-            $this->session->set_flashdata('message', '
-            <div class="alert alert-danger d-flex align-items-center alert-dismissible fade show" role="alert">
-                <div>
-                    Kategori Tidak Ditemukan-!
-                </div>
-            </div>
-            ');
-
-            redirect('admin/kategori');
+        if ($this->input->method() !== 'post') {
+            show_404();
+            return;
         }
+
+        $kategori = $this->produk_kategori_model->get_by_id($id);
+        if (!$kategori) {
+            $this->session->set_flashdata('message', '<div class="alert alert-warning">Kategori tidak ditemukan.</div>');
+            redirect('admin/kategori');
+            return;
+        }
+
+        if ($this->produk_kategori_model->has_products($id)) {
+            $this->session->set_flashdata('message', '<div class="alert alert-warning">Kategori masih digunakan oleh produk. Pindahkan produk ke kategori lain terlebih dahulu.</div>');
+            redirect('admin/kategori');
+            return;
+        }
+
+        $hapus = $this->produk_kategori_model->hapus($id);
+        $this->session->set_flashdata('message', $hapus
+            ? '<div class="alert alert-success">Kategori berhasil dihapus.</div>'
+            : '<div class="alert alert-danger">Kategori gagal dihapus.</div>');
+        redirect('admin/kategori');
     }
 
     public function ubah_kategori($id) {

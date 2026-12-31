@@ -30,11 +30,9 @@
                 <p>
                     <strong>Status:</strong>
                     <?php if ($pembayaran['status'] === 'Bayar'): ?>
-                        <span class="badge bg-success">Sudah Dibayar</span>
+                        <span class="badge badge-success">Pembayaran dikonfirmasi</span>
                     <?php else: ?>
-                        <span class="badge bg-warning text-dark">
-                            Menunggu Pembayaran
-                        </span>
+                        <span class="badge badge-warning">Bukti diterima, menunggu verifikasi admin</span>
                     <?php endif; ?>
                 </p>
 
@@ -45,7 +43,7 @@
                 <?php endif; ?>
             <?php endif; ?>
 
-            <?php if (!$pembayaran || $pembayaran['status'] != 'Bayar'): ?>
+            <?php if (!$pembayaran || $pembayaran['status'] !== 'Bayar'): ?>
 
                 <hr>
                 <form action="<?= base_url('pembayaran/' . $pesanan['id_pesanan']) ?>" method="post" enctype="multipart/form-data" class="d-inline">
@@ -55,8 +53,8 @@
                         <input type="file" name="bukti_bayar" id="bukti_bayar" class="form-control" accept=".jpg,.jpeg,.png,.pdf" required>
                     </div>
 
-                    <button type="submit" class="btn btn-success">Unggah Bukti Pembayaran</button>
-                    <a href="<?= base_url('pesanan_tugas') ?>" class="btn btn-secondary">Kembali</a>
+                    <button type="submit" class="btn btn-success">Kirim Bukti Pembayaran</button>
+                    <a href="<?= base_url('pesanan') ?>" class="btn btn-secondary">Kembali</a>
                 </form>
 
             <?php else: ?>

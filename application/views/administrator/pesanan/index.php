@@ -64,9 +64,15 @@
                     <td>Rp. <?= number_format(isset($pesanan['total_pesanan']) ? $pesanan['total_pesanan'] : 0) ?></td>
                     <td>
                       <?php if ((isset($pesanan['status_pembayaran']) ? $pesanan['status_pembayaran'] : '') === 'Bayar') : ?>
-                        <span class="badge badge-success">Bayar</span><br>
+                        <span class="badge badge-success">Pembayaran dikonfirmasi</span><br>
+                      <?php elseif (!empty($pesanan['pembayaran']['bukti_bayar'])) : ?>
+                        <span class="badge badge-warning">Menunggu verifikasi</span><br>
+                        <a target="_blank" rel="noopener" href="<?= base_url('uploads/pembayaran/' . rawurlencode($pesanan['pembayaran']['bukti_bayar'])) ?>">Lihat bukti pembayaran</a><br>
+                        <form class="mt-1" method="post" action="<?= base_url('admin/pesanan/verifikasi/' . (int) $pesanan['id_pesanan']) ?>" onsubmit="return confirm('Konfirmasi pembayaran untuk pesanan ini?')">
+                          <button type="submit" class="btn btn-success btn-xs">Konfirmasi pembayaran</button>
+                        </form>
                       <?php else : ?>
-                        <span class="badge badge-warning">Menunggu Pembayaran</span><br>
+                        <span class="badge badge-secondary">Belum ada pembayaran</span><br>
                       <?php endif; ?>
                       <?php if (!empty($pesanan['pengiriman'])) : ?>
                         <span class="badge badge-info">Sudah Dikirim</span><br>

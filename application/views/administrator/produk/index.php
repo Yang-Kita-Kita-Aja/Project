@@ -70,9 +70,9 @@
 											        <span class="badge bg-success"><i class="fas fa-edit"></i> Ubah</span>
 											   </a>
 											   &nbsp;&nbsp;
-											   <a href="<?= base_url('admin/produk/hapus/') ?><?= $produk['id_produk'] ?>" onclick="return confirm('Yakin ingin menghapus data ini?')">
-											        <span class="badge bg-danger"><i class="fas fa-trash"></i> Hapus</span>
-											   </a>
+											   <form action="<?= base_url('admin/produk/hapus/' . (int) $produk['id_produk']) ?>" method="post" class="d-inline" onsubmit="return confirm('Hapus produk ini? Produk yang sudah memiliki histori pesanan tidak dapat dihapus.')">
+												<button type="submit" class="badge bg-danger border-0"><i class="fas fa-trash"></i> Hapus</button>
+											</form>
 											</td>
 										</tr>
 									<?php 
